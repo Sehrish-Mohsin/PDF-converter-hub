@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Split PDF files</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo" style="text-decoration: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="#E2574C" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path fill="#E2574C" d="M11 19.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm5.9-4.34C16.5 16.73 15.6 17.5 14.5 18c-.85.39-1.8.6-2.8.63V15c1.1 0 2-.9 2-2v-1l4.47-4.47c.34.8.53 1.68.53 2.58 0 2.1-.9 3.99-2.4 5.34L16.9 15.59z"/></svg>
+            <span style="font-weight: bold; font-size: 20px; color: #333; margin-left: 5px;">iLovePDF</span>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <div class="hero" id="hero">
+            <h1 style="color: #333; font-size: 3rem; margin-bottom: 10px;">Split PDF</h1>
+            <p style="color: #666; font-size: 1.2rem; margin-bottom: 30px;">Separate one page or a whole set for easy conversion into independent PDF files.</p>
+            
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" accept="application/pdf">
+                <button class="btn-select" id="btnSelect">Select PDF file</button>
+                <p>or drop PDF here</p>
+            </div>
+        </div>
+
+        <div class="workspace" id="workspace" style="display: none; justify-content: center;">
+            <div id="pdfInfo" style="text-align: center; margin-top: 50px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#EE6C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <h2 id="pdfName" style="margin-top: 20px; color: #333;"></h2>
+                <p id="pdfPages" style="color: #666; margin-top: 10px;"></p>
+            </div>
+        </div>
+    </main>
+
+    <aside class="sidebar" id="sidebar" style="display: none;">
+        <h2>Split PDF options</h2>
+        
+        <div class="option-group">
+            <h3>Split Mode</h3>
+            <div style="background: #f9f9f9; padding: 15px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px;">
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="radio" name="splitMode" value="extract" checked style="accent-color: #E2574C;">
+                    Extract all pages
+                </label>
+                <p style="font-size: 0.8rem; color: #777; margin-top: 5px; margin-left: 25px;">Every page of this PDF will be converted into a separate PDF file.</p>
+            </div>
+        </div>
+
+        <button class="btn-convert" id="btnConvert">Split PDF</button>
+    </aside>
+
+    <div class="conversion-screen" id="conversionScreen" style="display: none;">
+        <h1 id="conversionTitle" style="font-size: 2.5rem; margin-bottom: 20px;">Splitting PDF...</h1>
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div id="downloadArea" style="display: none; text-align: center; margin-top: 30px;">
+            <p style="font-size: 1.5rem; margin-bottom: 20px;">Your PDF has been split!</p>
+            <button class="btn-download" id="btnDownload">Download ZIP</button>
+        </div>
+    </div>
+
+    <script src="split.js"></script>
+</body>
+</html>
